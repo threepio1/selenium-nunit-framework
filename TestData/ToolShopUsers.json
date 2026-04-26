@@ -1,0 +1,8 @@
+[
+	{"username":"John Doe", "role":"admin", "email":"admin@practicesoftwaretesting.com", "password":"welcome01", "expected":"success"},
+	{"username":"Jane Doe", "role":"user", "email":"customer@practicesoftwaretesting.com", "password":"welcome01", "expected":"success"},
+	{"username":"Jack Howe", "role":"user", "email":"customer2@practicesoftwaretesting.com", "password":"welcome01", "expected":"success"},
+	{"username":"James Kirk", "role":"admin", "email":"jtk@practicesoftwaretesting.com", "password":"welcome011", "expected":"failure"},
+	{"username":"asdfasdf", "role":"admin", "email":"asdfasdfk@practicesoftwaretesting.com", "password":"welcome011", "expected":"failure"},
+	{"username":"Bob Smith", "role":"user", "email":"customer3@practicesoftwaretesting.com", "password":"pass123", "expected":"success"}
+]
