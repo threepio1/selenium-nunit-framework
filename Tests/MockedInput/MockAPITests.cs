@@ -1,21 +1,29 @@
 ﻿using NSubstitute;
+using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext;
 
 namespace SeleniumWithNUnit.Tests.MockedInput
 {
     [TestFixture]
     public class MockAPITests
     {
+        Services.IAPIClient mockApi;
+        Services.UserService mockUserService;
+
+        [SetUp]
+        public void Setup()
+        {
+            mockApi = Substitute.For<Services.IAPIClient>();
+            mockUserService = new Services.UserService(mockApi);
+        }
+
         [Test]
         public void GetWelcomeMessage_ReturnsExpectedMessage()
         {
             // Arrange
-            var mockApi = Substitute.For<Services.IAPIClient>();
             mockApi.GetUserName(1).Returns("MockUserCollin");
 
-            var service = new Services.UserService(mockApi);
-
             // Act
-            var result = service.GetWelcomeMessage(1);
+            var result = mockUserService.GetWelcomeMessage(1);
 
             // Assert
             Assert.That(result, Is.EqualTo("Welcome, MockUserCollin"));

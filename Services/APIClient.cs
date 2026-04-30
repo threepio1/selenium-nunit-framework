@@ -5,7 +5,7 @@
     {
         public string GetUserName(int userID)
         {
-            //this is a real API call used in Prod. For this Mock example, I'm skipping the real API call.
+            //skip the real api call for now. 
             return "Realuser";
         }
     }
